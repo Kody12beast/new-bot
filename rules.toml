@@ -1,0 +1,29 @@
+# Edit, save, restart the bot.
+
+[entry]                          # a coin must pass ALL of these
+max_age_minutes = 60
+min_liquidity_usd = 15000
+min_market_cap_usd = 30000
+max_market_cap_usd = 500000
+min_volume_5m_usd = 10000
+min_buys_5m = 50
+min_buy_sell_ratio = 1.2
+min_price_change_5m_pct = 0
+max_price_change_5m_pct = 100    # don't chase huge candles
+require_mint_revoked = true
+require_freeze_revoked = true
+max_roundtrip_loss_pct = 6       # fees + price impact of buying then selling
+
+[trade]
+buy_amount_sol = 0.05
+max_open_positions = 3
+max_buys_per_day = 10
+max_daily_loss_sol = 0.05        # stop buying after losing this much today
+jupiter_requests_per_second = 1  # free API key = 1
+
+[exit]                           # any ONE of these sells
+take_profit_pct = 50
+stop_loss_pct = 20
+trailing_activate_pct = 25       # trailing stop switches on after this gain
+trailing_stop_pct = 15           # then sells on this drop from the peak
+max_hold_minutes = 30
